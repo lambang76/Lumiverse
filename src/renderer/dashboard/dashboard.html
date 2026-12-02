@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>LumiVerse — Verci + Lumn for Windows 11</title>
+  <link rel="stylesheet" href="./dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Windows 11 Frameless Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-orb"></span>
+        <span class="brand-name">LumiVerse</span>
+        <span class="brand-tag">Verci + Lumn Open Source</span>
+      </div>
+      <div class="titlebar-actions">
+        <button id="btnLaunchStageTitle" class="pill-btn">Fullscreen Stage</button>
+        <button id="btnToggleOverlayQuick" class="pill-btn pill-ghost">Overlay: ON</button>
+        <button id="btnDragModeQuick" class="pill-btn pill-ghost">Reposition</button>
+        <div class="win-controls">
+          <button id="winMin" class="win-btn" title="Minimize">─</button>
+          <button id="winMax" class="win-btn" title="Maximize">□</button>
+          <button id="winClose" class="win-btn win-close" title="Hide to Tray">✕</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left Navigation Rail -->
+      <aside class="sidebar">
+        <nav class="nav-list">
+          <button class="nav-item active" data-tab="overview">
+            <span class="nav-ico">✦</span>
+            <span>Overview & Presets</span>
+          </button>
+          <button class="nav-item" data-tab="themes">
+            <span class="nav-ico">◈</span>
+            <span>Full Themes & Stage</span>
+          </button>
+          <button class="nav-item" data-tab="rim">
+            <span class="nav-ico">◉</span>
+            <span>Rim Light (Lumn)</span>
+          </button>
+          <button class="nav-item" data-tab="lyrics">
+            <span class="nav-ico">❝</span>
+            <span>Lyrics Studio (Verci)</span>
+          </button>
+          <button class="nav-item" data-tab="system">
+            <span class="nav-ico">⚙</span>
+            <span>Mini Player & System</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="status-card">
+            <div class="status-row">
+              <span class="dot" id="audioDot"></span>
+              <span id="audioStatusText">Checking audio...</span>
+            </div>
+            <div class="shortcut-hint">
+              <div><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> Fullscreen Stage</div>
+              <div><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> Toggle Overlay</div>
+              <div><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> Reposition</div>
+              <div><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> Dashboard</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="content">
+        <!-- Live Now Playing Hero Card -->
+        <section class="now-playing-card" id="nowPlayingCard">
+          <div class="np-glow" id="npGlow"></div>
+          <div class="np-art-box">
+            <img id="npArt" alt="Album Art" />
+            <div id="npArtFallback" class="np-art-fallback">♪</div>
+          </div>
+
+          <div class="np-meta">
+            <div class="np-badges">
+              <span id="npSourceApp" class="badge">No Active Player</span>
+              <span id="npLyricsBadge" class="badge badge-accent">Lyrics: Waiting</span>
+            </div>
+            <h1 id="npTitle" class="np-title">Play music on Spotify, AIMP, Apple Music, or YouTube</h1>
+            <p id="npArtist" class="np-artist">Windows 11 GSMTC + Native AIMP Remote API auto-detects playback</p>
+
+            <div class="np-seek-row">
+              <span id="npTimeCur" class="time-lbl">0:00</span>
+              <input id="npSeek" type="range" min="0" max="1000" value="0" class="seek-slider" />
+              <span id="npTimeEnd" class="time-lbl">0:00</span>
+            </div>
+
+            <div class="np-bottom-row">
+              <div class="np-controls">
+                <button id="npPrev" class="ctrl-btn" title="Previous">⏮</button>
+                <button id="npPlay" class="ctrl-btn ctrl-primary" title="Play / Pause">▶</button>
+                <button id="npNext" class="ctrl-btn" title="Next">⏭</button>
+              </div>
+
+              <div class="palette-swatches" id="paletteSwatches" title="Extracted Album Art Palette">
+                <span class="swatch"></span>
+                <span class="swatch"></span>
+                <span class="swatch"></span>
+                <span class="swatch"></span>
+              </div>
+
+              <div class="audio-meters" title="Real-time WASAPI Audio Spectrum">
+                <div class="meter-col"><span>BASS</span><div class="meter-track"><div id="meterBass" class="meter-fill"></div></div></div>
+                <div class="meter-col"><span>MID</span><div class="meter-track"><div id="meterMid" class="meter-fill"></div></div></div>
+                <div class="meter-col"><span>HIGH</span><div class="meter-track"><div id="meterTreble" class="meter-fill"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: OVERVIEW & PRESETS -->
+        <section class="tab-panel active" id="tab-overview">
+          <div class="section-head">
+            <h2>Quick Controls</h2>
+            <p>Toggle individual Lumn & Verci layers or switch looks in one click.</p>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-tile">
+              <div>
+                <strong>Master Overlay</strong>
+                <small>Show transparent desktop layer</small>
+              </div>
+              <input type="checkbox" id="chkOverlayEnabled" />
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>Lumn Rim Light</strong>
+                <small>Screen-edge album glow</small>
+              </div>
+              <input type="checkbox" id="chkRimEnabled" />
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>Verci Live Lyrics</strong>
+                <small>Word-by-word animated overlay</small>
+              </div>
+              <input type="checkbox" id="chkLyricsEnabled" />
+            </label>
+            <label class="toggle-tile">
+              <div>
+                <strong>Floating Mini Player</strong>
+                <small>Hover-interactive track widget</small>
+              </div>
+              <input type="checkbox" id="chkMiniPlayerEnabled" />
+            </label>
+          </div>
+
+          <div class="section-head">
+            <h2>Curated Presets</h2>
+            <p>Instant combinations of Verci lyric animations and Lumn edge lighting.</p>
+          </div>
+          <div id="presetsGrid" class="cards-grid"></div>
+        </section>
+
+        <!-- TAB 1B: FULL THEMES & FULLSCREEN STAGE -->
+        <section class="tab-panel" id="tab-themes">
+          <div class="stage-hero-box">
+            <div class="stage-hero-text">
+              <span class="badge badge-accent">Immersive Mode • Ctrl+Shift+F</span>
+              <h2>Fullscreen Visual Theme Stage</h2>
+              <p>Launch a dedicated full-screen Verci + Lumn visual player with 6 audio-reactive scenes, spinning vinyl, and live word-by-word lyrics.</p>
+            </div>
+            <div class="stage-hero-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="btnOpenPeakReel" class="pill-btn stage-launch-btn">✦ Open Peak Reel Setup</button>
+              <button id="btnLaunchStageHero" class="pill-btn pill-ghost stage-launch-btn">Launch Fullscreen Stage</button>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>Full App Themes</h2>
+            <p>Restyle the entire Dashboard, Rim Lighting, Verci Lyrics, Mini Player Skin, and Stage in one click.</p>
+          </div>
+
+          <div class="panel-box">
+            <label class="toggle-tile inline-toggle" style="border:none;background:transparent;padding:0;">
+              <div>
+                <strong>Sync Theme to Desktop Overlay & Rim Light</strong>
+                <small>When enabled, choosing a full theme also applies its matching Rim & Lyric style</small>
+              </div>
+              <input type="checkbox" id="chkApplyThemeToOverlay" />
+            </label>
+          </div>
+
+          <div id="themesGrid" class="themes-grid"></div>
+
+          <div class="section-head">
+            <h2>Fullscreen Stage Scene & Layout</h2>
+            <p>Pick the interactive 60fps Canvas backdrop and arrangement for Fullscreen Stage mode.</p>
+          </div>
+          <div id="stageScenesGrid" class="cards-grid"></div>
+
+          <div class="panel-box">
+            <div class="control-grid">
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Stage Layout</span></div>
+                <div id="stageLayoutsGroup" class="seg-group"></div>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Mini Player Skin</span></div>
+                <select id="selMiniSkin" class="ui-select"></select>
+              </div>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Show Lyrics in Stage</strong>
+                  <small>Render live Verci lyrics on Stage</small>
+                </div>
+                <input type="checkbox" id="chkStageLyrics" />
+              </label>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Show Artwork / Vinyl</strong>
+                  <small>Display album art or spinning turntable</small>
+                </div>
+                <input type="checkbox" id="chkStageArtwork" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: RIM LIGHTING (LUMN) -->
+        <section class="tab-panel" id="tab-rim">
+          <div class="section-head">
+            <h2>Ambient Rim Style</h2>
+            <p>Choose how LumiVerse paints the edges of your Windows 11 display.</p>
+          </div>
+          <div id="rimModesGrid" class="cards-grid"></div>
+
+          <div class="panel-box">
+            <div class="control-grid">
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Glow Thickness</span><span id="valRimThickness">56px</span></div>
+                <input type="range" id="rngRimThickness" min="16" max="140" step="2" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Intensity / Brightness</span><span id="valRimIntensity">82%</span></div>
+                <input type="range" id="rngRimIntensity" min="10" max="100" step="2" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Edge Softness</span><span id="valRimSoftness">75%</span></div>
+                <input type="range" id="rngRimSoftness" min="20" max="100" step="2" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Animation Speed</span><span id="valRimSpeed">1.0x</span></div>
+                <input type="range" id="rngRimSpeed" min="20" max="250" step="5" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Beat Reactivity</span><span id="valRimReactivity">100%</span></div>
+                <input type="range" id="rngRimReactivity" min="0" max="200" step="5" />
+              </div>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Sync to System Audio Beat</strong>
+                  <small>Uses Windows WASAPI loopback FFT</small>
+                </div>
+                <input type="checkbox" id="chkRimAudioReactive" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="section-subhead">
+              <h3>Color Source</h3>
+              <div class="seg-group">
+                <button class="seg-btn" data-rim-color="album">Album Art Sync</button>
+                <button class="seg-btn" data-rim-color="custom">Custom Palette</button>
+              </div>
+            </div>
+            <div id="customColorBox" class="custom-color-box">
+              <div class="color-pickers">
+                <label>Top / Primary <input type="color" id="colRim0" /></label>
+                <label>Left / Secondary <input type="color" id="colRim1" /></label>
+                <label>Bottom / Accent <input type="color" id="colRim2" /></label>
+                <label>Right / Highlight <input type="color" id="colRim3" /></label>
+              </div>
+              <div id="curatedPalettesRow" class="palette-chips"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: LYRICS STUDIO (VERCI) -->
+        <section class="tab-panel" id="tab-lyrics">
+          <div class="section-head">
+            <h2>Verci Animation Style</h2>
+            <p>Powered by free open-source word-level (LyricsPlus) & line-synced (LRCLIB) APIs.</p>
+          </div>
+          <div id="lyricStylesGrid" class="cards-grid"></div>
+
+          <div class="panel-box">
+            <div class="control-grid">
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Font Family</span></div>
+                <select id="selLyricFont" class="ui-select">
+                  <option value="Segoe UI Variable">Segoe UI Variable (Windows 11)</option>
+                  <option value="Inter, Segoe UI">Modern Sans</option>
+                  <option value="Georgia, serif">Editorial Serif</option>
+                  <option value="Cascadia Code, Consolas, monospace">Cascadia Mono</option>
+                  <option value="Impact, Arial Black, sans-serif">Bold Display</option>
+                </select>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Font Size</span><span id="valLyricSize">36px</span></div>
+                <input type="range" id="rngLyricSize" min="20" max="64" step="1" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Max Stage Width</span><span id="valLyricWidth">820px</span></div>
+                <input type="range" id="rngLyricWidth" min="440" max="1320" step="20" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Opacity</span><span id="valLyricOpacity">96%</span></div>
+                <input type="range" id="rngLyricOpacity" min="35" max="100" step="2" />
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Position Preset</span></div>
+                <div class="seg-group">
+                  <button class="seg-btn" data-lyr-pos="top">Top</button>
+                  <button class="seg-btn" data-lyr-pos="center">Center</button>
+                  <button class="seg-btn" data-lyr-pos="bottom">Bottom</button>
+                  <button class="seg-btn" id="btnOpenDragFromLyrics">Drag on Screen</button>
+                </div>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Text Color & Backdrop</span></div>
+                <div class="dual-selects">
+                  <select id="selLyricColorMode" class="ui-select">
+                    <option value="album">Album Art Accent</option>
+                    <option value="white">Pure White</option>
+                    <option value="custom">Custom Color</option>
+                  </select>
+                  <input type="color" id="colLyricCustom" title="Custom Highlight Color" />
+                  <select id="selLyricBackdrop" class="ui-select">
+                    <option value="shadow">Soft Shadow</option>
+                    <option value="glass">Frosted Glass Card</option>
+                    <option value="none">Clean (No Shadow)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="toggle-grid compact-toggles">
+              <label class="toggle-tile">
+                <div><strong>Show Previous Line</strong></div>
+                <input type="checkbox" id="chkShowPrev" />
+              </label>
+              <label class="toggle-tile">
+                <div><strong>Show Upcoming Line</strong></div>
+                <input type="checkbox" id="chkShowUpcoming" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="section-subhead">
+              <h3>Timing Sync & Manual Search</h3>
+              <button id="btnRefreshLyrics" class="pill-btn pill-ghost">Refetch Lyrics</button>
+            </div>
+            <div class="offset-bar">
+              <span>Track Sync Offset: <strong id="valTrackOffset">0 ms</strong></span>
+              <div class="offset-btns">
+                <button class="mini-action" data-offset-delta="-500">-500ms</button>
+                <button class="mini-action" data-offset-delta="-100">-100ms</button>
+                <button class="mini-action" id="btnResetTrackOffset">Reset</button>
+                <button class="mini-action" data-offset-delta="100">+100ms</button>
+                <button class="mini-action" data-offset-delta="500">+500ms</button>
+              </div>
+            </div>
+
+            <div class="search-bar">
+              <input id="inpManualSearch" type="text" placeholder="Wrong lyrics matched? Search LRCLIB manually (e.g. Song Title Artist)..." />
+              <button id="btnManualSearch" class="pill-btn">Search LRCLIB</button>
+            </div>
+            <div id="manualSearchResults" class="search-results"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: MINI PLAYER & SYSTEM -->
+        <section class="tab-panel" id="tab-system">
+          <div class="section-head">
+            <h2>Mini Player & Windows 11 Integration</h2>
+            <p>Configure monitor target, active media source, WASAPI audio engine, and cache.</p>
+          </div>
+
+          <div class="panel-box">
+            <div class="control-grid">
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Target Display</span></div>
+                <select id="selDisplay" class="ui-select"></select>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Media Source Session</span></div>
+                <select id="selMediaSession" class="ui-select">
+                  <option value="auto">Auto (Prefer Actively Playing App)</option>
+                </select>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Mini Player Corner</span></div>
+                <select id="selMiniPos" class="ui-select">
+                  <option value="bottom-left">Bottom Left</option>
+                  <option value="bottom-right">Bottom Right</option>
+                  <option value="top-left">Top Left</option>
+                  <option value="top-right">Top Right</option>
+                  <option value="custom">Custom (Dragged)</option>
+                </select>
+              </div>
+              <div class="ctrl-row">
+                <div class="ctrl-lbl"><span>Mini Player Opacity</span><span id="valMiniOpacity">92%</span></div>
+                <input type="range" id="rngMiniOpacity" min="35" max="100" step="2" />
+              </div>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Cover Windows Taskbar</strong>
+                  <small>Extend rim glow across full display bounds</small>
+                </div>
+                <input type="checkbox" id="chkCoverTaskbar" />
+              </label>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Compact Mini Player</strong>
+                  <small>Smaller footprint on desktop</small>
+                </div>
+                <input type="checkbox" id="chkMiniCompact" />
+              </label>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Start with Windows 11</strong>
+                  <small>Run LumiVerse automatically when you sign in</small>
+                </div>
+                <input type="checkbox" id="chkLaunchAtStartup" />
+              </label>
+              <label class="toggle-tile inline-toggle">
+                <div>
+                  <strong>Start Minimized to Tray</strong>
+                  <small>Keep Dashboard hidden on auto-start (Overlay still runs)</small>
+                </div>
+                <input type="checkbox" id="chkStartMinimized" />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-box system-actions">
+            <button id="btnRestartAudio" class="pill-btn">Restart WASAPI Audio Capture</button>
+            <button id="btnClearCache" class="pill-btn pill-ghost">Clear Lyrics Cache</button>
+            <button id="btnResetAll" class="pill-btn pill-danger">Reset All Settings</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./dashboard.js"></script>
+</body>
+</html>

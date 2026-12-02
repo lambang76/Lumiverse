@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title></title>
+  <link rel="stylesheet" href="./overlay.css" />
+</head>
+<body>
+  <!-- Lumn Ambient Rim Light Layer -->
+  <canvas id="rimCanvas"></canvas>
+
+  <!-- Verci 2D Zigzag Constellation Lyrics Canvas -->
+  <canvas id="constellationCanvas" class="constellation-overlay-canvas"></canvas>
+
+  <!-- Verci Desktop Lyrics Stage -->
+  <div id="lyricsAnchor" class="lyrics-anchor">
+    <div id="dragHandleLyrics" class="drag-badge">Lyrics Position (Drag me)</div>
+    <div id="lyricsStage" class="lyrics-stage"></div>
+  </div>
+
+  <!-- Lumn Floating Mini Player -->
+  <div id="miniPlayer" class="mini-player hidden">
+    <div id="mpArtWrap" class="mp-art-wrap">
+      <img id="mpArt" alt="Album Art" />
+      <div id="mpArtFallback" class="mp-art-fallback">♪</div>
+    </div>
+    <div class="mp-info">
+      <div id="mpTitle" class="mp-title">Nothing Playing</div>
+      <div id="mpArtist" class="mp-artist">Play music on Spotify, AIMP, Apple Music, or Browser</div>
+      <div class="mp-progress-track">
+        <div id="mpProgressFill" class="mp-progress-fill"></div>
+      </div>
+    </div>
+    <div id="mpControls" class="mp-controls">
+      <button id="mpPrev" class="mp-btn" title="Previous">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button id="mpPlay" class="mp-btn mp-btn-primary" title="Play / Pause">
+        <svg id="mpPlayIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button id="mpNext" class="mp-btn" title="Next">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Drag / Reposition HUD Banner -->
+  <div id="dragHud" class="drag-hud hidden">
+    <div class="drag-hud-inner">
+      <span class="drag-dot"></span>
+      <span>Reposition Mode Active — Drag Lyrics or Mini Player anywhere</span>
+      <button id="exitDragBtn" class="drag-done-btn">Done (Ctrl+Shift+L)</button>
+    </div>
+  </div>
+
+  <script src="../shared/colorExtractor.js"></script>
+  <script src="../shared/constellationCanvas.js"></script>
+  <script src="./audioEngine.js"></script>
+  <script src="./rimRenderer.js"></script>
+  <script src="./lyricsRenderer.js"></script>
+  <script src="./overlay.js"></script>
+</body>
+</html>

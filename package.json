@@ -1,0 +1,73 @@
+{
+  "name": "lumiverse",
+  "version": "1.0.0",
+  "description": "LumiVerse — Windows 11 animated word-by-word desktop lyrics (Verci-style) & beat-reactive ambient rim lighting (Lumn-style) powered by free open-source APIs.",
+  "main": "src/main/main.js",
+  "author": "LumiVerse",
+  "scripts": {
+    "build:bridge": "dotnet build native/media-bridge/MediaBridge.csproj -c Release",
+    "build:icon": "node scripts/generate-icon.js",
+    "publish:bridge": "dotnet publish native/media-bridge/MediaBridge.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -p:DebugSymbols=false -o build/media-bridge",
+    "build:installer": "npm run build:icon && npm run publish:bridge && npx electron-builder --win nsis",
+    "start": "electron .",
+    "dev": "npm run build:bridge && electron ."
+  },
+  "keywords": [
+    "lyrics",
+    "overlay",
+    "windows-11",
+    "electron",
+    "ambient-light",
+    "visualizer",
+    "lrclib",
+    "lyricsplus"
+  ],
+  "license": "MIT",
+  "build": {
+    "appId": "com.lumiverse.desktop",
+    "productName": "LumiVerse",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/media-bridge",
+        "to": "media-bridge",
+        "filter": [
+          "MediaBridge.exe"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LumiVerse",
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  }
+}

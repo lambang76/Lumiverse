@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>LumiVerse — Fullscreen Visual Stage</title>
+  <link rel="stylesheet" href="./stage.css" />
+</head>
+<body data-layout="split" data-scene="liquid-mesh" data-peak-view="constellation">
+  <canvas id="stageCanvas"></canvas>
+
+  <!-- Peak Reel Scene 3: Fullscreen Album Wallpaper -->
+  <div id="peakWallpaperBg" class="peak-wallpaper-bg">
+    <img id="peakWallpaperImg" alt="Album Wallpaper" />
+    <div class="peak-wallpaper-vignette"></div>
+    <div id="peakWallMini" class="peak-wall-mini">
+      <button id="pwPrev" class="pw-btn" title="Previous">⏮</button>
+      <button id="pwPlay" class="pw-btn pw-btn-main" title="Play / Pause">▶</button>
+      <button id="pwNext" class="pw-btn" title="Next">⏭</button>
+      <span id="pwTrackLabel" class="pw-label">Nothing Playing</span>
+      <button id="pwLyrics" class="pw-pill" title="Switch to Constellation Lyrics">✦ Lyrics</button>
+    </div>
+  </div>
+
+  <!-- Peak Reel Scene 2: Fullscreen Verci Constellation Canvas -->
+  <canvas id="peakConstellationCanvas" class="peak-constellation-canvas"></canvas>
+
+  <!-- Peak Reel Scene 1: Verci Home Player View -->
+  <section id="peakPlayerView" class="peak-player-view">
+    <div class="peak-card-wrap">
+      <div id="peakCardHalo" class="peak-card-halo"></div>
+      <div id="peakArtFrame" class="peak-art-frame">
+        <img id="peakPlayerArt" alt="Album Cover" />
+        <div id="peakPlayerArtFallback" class="peak-art-fallback">♪</div>
+      </div>
+    </div>
+
+    <div class="peak-meta">
+      <h1 id="peakTitle" class="peak-title">Nothing Playing</h1>
+      <p id="peakArtist" class="peak-artist">Play music on Spotify, Apple Music, or Browser</p>
+    </div>
+
+    <div class="peak-transport-row">
+      <button id="pkColorBtn" class="pk-circle-btn" title="Color: Album / Reel Amber">✦</button>
+      <button id="pkPrevBtn" class="pk-circle-btn" title="Previous">⏮</button>
+      <button id="pkPlayBtn" class="pk-circle-btn pk-circle-main" title="Play / Pause">▶</button>
+      <button id="pkNextBtn" class="pk-circle-btn" title="Next">⏭</button>
+      <button id="pkWallBtn" class="pk-circle-btn" title="Album Wallpaper View">▣</button>
+    </div>
+
+    <button id="pkLyricsPill" class="pk-lyrics-pill">✦ Lyrics</button>
+  </section>
+
+  <!-- Peak Reel Scene 1 Bottom Floating Dock -->
+  <div id="peakDock" class="peak-dock">
+    <button class="dock-btn" data-peak-action="player" data-tip="Verci Player (1)">♫</button>
+    <button class="dock-btn" data-peak-action="constellation" data-tip="Constellation (2)">✦</button>
+    <button class="dock-btn" data-peak-action="wallpaper" data-tip="Album Wall (3)">▣</button>
+    <button class="dock-btn" data-peak-action="rim" data-tip="Toggle Lumn Rim">◉</button>
+    <button class="dock-btn" data-peak-action="color" data-tip="Album / Amber (C)">◐</button>
+    <button class="dock-btn" data-peak-action="exit" data-tip="Settings / Exit (Esc)">⚙</button>
+  </div>
+
+  <!-- Lumn Perimeter Rim Lighting Layer -->
+  <canvas id="stageRimCanvas" class="stage-rim-canvas"></canvas>
+
+  <!-- Auto-Hiding Top Bar HUD -->
+  <header id="topHud" class="top-hud">
+    <div class="hud-group">
+      <span class="hud-brand">LumiVerse Stage</span>
+      <div id="scenePills" class="scene-pills"></div>
+    </div>
+
+    <div class="hud-group">
+      <select id="selStageTheme" class="hud-select" title="Full Theme"></select>
+      <select id="selStageLayout" class="hud-select" title="Stage Layout"></select>
+      <select id="selStageLyricStyle" class="hud-select" title="Lyrics Style"></select>
+      <button id="btnStageFullscreen" class="hud-btn" title="Toggle Fullscreen (F11)">⛶</button>
+      <button id="btnStageClose" class="hud-btn hud-btn-danger" title="Exit Stage (Esc)">✕ Exit</button>
+    </div>
+  </header>
+
+  <!-- Main Stage Content -->
+  <main class="stage-main">
+    <section id="artworkPane" class="artwork-pane">
+      <div id="artCard" class="art-card">
+        <div id="artAura" class="art-aura"></div>
+        <div id="vinylDisc" class="vinyl-disc">
+          <div class="vinyl-grooves"></div>
+          <div class="vinyl-label">
+            <img id="stageArt" alt="Album Artwork" />
+            <div id="stageArtFallback" class="stage-art-fallback">♪</div>
+          </div>
+          <div class="vinyl-spindle"></div>
+        </div>
+      </div>
+
+      <div class="track-meta">
+        <div id="stageSourceBadge" class="track-badge">Waiting for Media...</div>
+        <h1 id="stageTitle" class="track-title">Play music on Spotify, Apple Music, or Browser</h1>
+        <p id="stageArtist" class="track-artist">Windows 11 GSMTC + Free Open-Source Synced Lyrics</p>
+      </div>
+    </section>
+
+    <section id="lyricsPane" class="lyrics-pane">
+      <div id="stageLyrics" class="lyrics-stage"></div>
+    </section>
+  </main>
+
+  <!-- Auto-Hiding Bottom Playback HUD -->
+  <footer id="bottomHud" class="bottom-hud">
+    <div class="hud-player-row">
+      <div class="hud-controls">
+        <button id="stPrev" class="hud-ctrl" title="Previous (Left Arrow)">⏮</button>
+        <button id="stPlay" class="hud-ctrl hud-ctrl-main" title="Play / Pause (Space)">▶</button>
+        <button id="stNext" class="hud-ctrl" title="Next (Right Arrow)">⏭</button>
+      </div>
+
+      <div class="hud-seek-wrap">
+        <span id="stCur" class="hud-time">0:00</span>
+        <input id="stSeek" type="range" min="0" max="1000" value="0" class="hud-seek" />
+        <span id="stEnd" class="hud-time">0:00</span>
+      </div>
+
+      <div class="hud-meters">
+        <div class="hud-meter"><span id="stMeterBass"></span></div>
+        <div class="hud-meter"><span id="stMeterMid"></span></div>
+        <div class="hud-meter"><span id="stMeterTreble"></span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../shared/colorExtractor.js"></script>
+  <script src="../shared/constellationCanvas.js"></script>
+  <script src="../overlay/rimRenderer.js"></script>
+  <script src="../overlay/lyricsRenderer.js"></script>
+  <script src="./stageCanvas.js"></script>
+  <script src="./stage.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+native/media-bridge/bin/
+native/media-bridge/obj/
+*.log
+*.old
+electron_*.txt
+.DS_Store
+Thumbs.db
