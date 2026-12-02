@@ -22,7 +22,6 @@
     "lrclib",
     "lyricsplus"
   ],
-  "license": "MIT",
   "build": {
     "appId": "com.lumiverse.desktop",
     "productName": "LumiVerse",

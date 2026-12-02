@@ -10,7 +10,6 @@
 [![Electron](https://img.shields.io/badge/Electron-35-47848F?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![.NET 10 WinRT](https://img.shields.io/badge/.NET%2010-WinRT%20GSMTC%20%2B%20AIMP-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![Free APIs](https://img.shields.io/badge/APIs-100%25%20Free%20%26%20No%20Key-10B981?style=for-the-badge)](#supported-players--free-open-source-stack)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
 [**Download Latest Installer (.exe)**](https://github.com/lambang76/Lumiverse/releases) · [**Quick Install**](#installation-guide) · [**Shortcuts**](#global-shortcuts--stage-hotkeys)
 
@@ -137,6 +136,4 @@ The output installer will be generated at `dist/LumiVerse-Setup-1.0.0.exe`.
 
 ---
 
-## License
-
-Released under the [**MIT License**](LICENSE). Built by [**Lambang76**](https://github.com/lambang76).
+Built by [**Lambang76**](https://github.com/lambang76).
